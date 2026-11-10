@@ -14,7 +14,183 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      meal_entries: {
+        Row: {
+          calories: number
+          carbs_g: number
+          created_at: string
+          eaten_at: string
+          fat_g: number
+          fiber_g: number | null
+          id: string
+          is_estimated: boolean
+          items: Json
+          meal_type: string
+          name: string
+          notes: string | null
+          photo_path: string | null
+          protein_g: number
+          sodium_mg: number | null
+          source: string
+          sugar_g: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          calories?: number
+          carbs_g?: number
+          created_at?: string
+          eaten_at?: string
+          fat_g?: number
+          fiber_g?: number | null
+          id?: string
+          is_estimated?: boolean
+          items?: Json
+          meal_type?: string
+          name: string
+          notes?: string | null
+          photo_path?: string | null
+          protein_g?: number
+          sodium_mg?: number | null
+          source?: string
+          sugar_g?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          calories?: number
+          carbs_g?: number
+          created_at?: string
+          eaten_at?: string
+          fat_g?: number
+          fiber_g?: number | null
+          id?: string
+          is_estimated?: boolean
+          items?: Json
+          meal_type?: string
+          name?: string
+          notes?: string | null
+          photo_path?: string | null
+          protein_g?: number
+          sodium_mg?: number | null
+          source?: string
+          sugar_g?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          activity_level: string | null
+          age: number | null
+          allergies: string[]
+          avatar_url: string | null
+          budget: string | null
+          carbs_target_g: number | null
+          created_at: string
+          cuisines: string[]
+          daily_calorie_target: number | null
+          diet_preferences: string[]
+          display_name: string | null
+          fat_target_g: number | null
+          goal: string | null
+          height_cm: number | null
+          id: string
+          location: string | null
+          notify_meal_reminders: boolean
+          notify_water_reminders: boolean
+          notify_weekly_report: boolean
+          onboarded: boolean
+          protein_target_g: number | null
+          sex: string | null
+          share_anonymous_insights: boolean
+          updated_at: string
+          water_target_ml: number
+          weight_kg: number | null
+          xp: number
+        }
+        Insert: {
+          activity_level?: string | null
+          age?: number | null
+          allergies?: string[]
+          avatar_url?: string | null
+          budget?: string | null
+          carbs_target_g?: number | null
+          created_at?: string
+          cuisines?: string[]
+          daily_calorie_target?: number | null
+          diet_preferences?: string[]
+          display_name?: string | null
+          fat_target_g?: number | null
+          goal?: string | null
+          height_cm?: number | null
+          id: string
+          location?: string | null
+          notify_meal_reminders?: boolean
+          notify_water_reminders?: boolean
+          notify_weekly_report?: boolean
+          onboarded?: boolean
+          protein_target_g?: number | null
+          sex?: string | null
+          share_anonymous_insights?: boolean
+          updated_at?: string
+          water_target_ml?: number
+          weight_kg?: number | null
+          xp?: number
+        }
+        Update: {
+          activity_level?: string | null
+          age?: number | null
+          allergies?: string[]
+          avatar_url?: string | null
+          budget?: string | null
+          carbs_target_g?: number | null
+          created_at?: string
+          cuisines?: string[]
+          daily_calorie_target?: number | null
+          diet_preferences?: string[]
+          display_name?: string | null
+          fat_target_g?: number | null
+          goal?: string | null
+          height_cm?: number | null
+          id?: string
+          location?: string | null
+          notify_meal_reminders?: boolean
+          notify_water_reminders?: boolean
+          notify_weekly_report?: boolean
+          onboarded?: boolean
+          protein_target_g?: number | null
+          sex?: string | null
+          share_anonymous_insights?: boolean
+          updated_at?: string
+          water_target_ml?: number
+          weight_kg?: number | null
+          xp?: number
+        }
+        Relationships: []
+      }
+      water_logs: {
+        Row: {
+          amount_ml: number
+          id: string
+          logged_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_ml: number
+          id?: string
+          logged_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_ml?: number
+          id?: string
+          logged_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
