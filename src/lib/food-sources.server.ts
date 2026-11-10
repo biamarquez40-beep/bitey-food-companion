@@ -71,7 +71,9 @@ export function browseFao(category: BrowseCategory, limit = 24): FoodRecord[] {
   let list: FaoFood[] = [];
   switch (category) {
     case "vegan":
-      list = generic.filter((f) => f.group && PLANT_GROUPS.includes(f.group) && !ANIMAL_WORDS.test(f.name) && !/raw|dried|flour/i.test(f.name) === false ? false : f.group && PLANT_GROUPS.includes(f.group) && !ANIMAL_WORDS.test(f.name));
+      list = generic.filter(
+        (f) => !!f.group && PLANT_GROUPS.includes(f.group) && !ANIMAL_WORDS.test(f.name) && !/flour|dried|powder/i.test(f.name),
+      );
       break;
     case "protein":
       list = [...generic].filter((f) => !/raw|dried/i.test(f.name)).sort((a, b) => (b.n.protein ?? 0) - (a.n.protein ?? 0));
