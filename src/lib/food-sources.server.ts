@@ -109,7 +109,7 @@ type UsdaNutrient = {
 };
 
 function mapUsdaNutrients(list: UsdaNutrient[]): Nutrients | null {
-  const byId = new Map<number, { v: number; unit?: string }>();
+  const byId = new Map<number, { v: number; unit?: string | undefined }>();
   for (const n of list) {
     const id = n.nutrientId ?? n.nutrient?.id;
     const v = n.value ?? n.amount;

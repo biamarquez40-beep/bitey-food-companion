@@ -28,11 +28,11 @@ export type FoodRecord = {
   source: FoodSource;
   id: string;
   name: string;
-  brand?: string;
-  group?: string;
-  imageUrl?: string;
-  servingSizeG?: number;
-  servingLabel?: string;
+  brand?: string | undefined;
+  group?: string | undefined;
+  imageUrl?: string | undefined;
+  servingSizeG?: number | undefined;
+  servingLabel?: string | undefined;
   /** Nutrients per 100 g edible portion. */
   per100g: Nutrients;
 };
