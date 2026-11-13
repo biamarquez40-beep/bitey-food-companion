@@ -4,6 +4,8 @@ import { GLASS_ML, waterGlasses } from "@/lib/home";
 import { useAddWater, useRemoveWater, type WaterLog } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
+const litres = (ml: number) => Number((ml / 1000).toFixed(2)).toString();
+
 export function WaterCard({ logs, targetMl }: { logs: WaterLog[]; targetMl: number }) {
   const add = useAddWater();
   const remove = useRemoveWater();
@@ -33,7 +35,7 @@ export function WaterCard({ logs, targetMl }: { logs: WaterLog[]; targetMl: numb
           <div>
             <h2 id="water-heading" className="text-[15px] font-bold">Water</h2>
             <p className="text-xs text-muted-foreground tabular-nums">
-              {(totalMl / 1000).toFixed(2).replace(/0$/, "")} L of {(targetMl / 1000).toFixed(1)} L
+              {litres(totalMl)} L of {litres(targetMl)} L
               {extra > 0 && ` · +${extra} extra`}
             </p>
           </div>
