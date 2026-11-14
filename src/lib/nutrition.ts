@@ -165,3 +165,12 @@ export function suggestMealType(date = new Date()): MealType {
   if (h < 21) return "dinner";
   return "snack";
 }
+
+/** Split a daily calorie target into macro grams: 25% protein, 30% fat, 45% carbs. */
+export function macrosFromCalories(kcal: number) {
+  return {
+    protein: Math.round((kcal * 0.25) / 4),
+    fat: Math.round((kcal * 0.3) / 9),
+    carbs: Math.round((kcal * 0.45) / 4),
+  };
+}
