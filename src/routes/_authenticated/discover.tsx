@@ -2,7 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AppShell, PageHeader } from "@/components/bitey/AppShell";
 import { Mascot } from "@/components/bitey/Mascot";
 
+type DiscoverSearch = { q?: string };
+
 export const Route = createFileRoute("/_authenticated/discover")({
+  validateSearch: (s: Record<string, unknown>): DiscoverSearch => (typeof s["q"] === "string" && s["q"].trim() ? { q: s["q"].trim() } : {}),
   head: () => ({
     meta: [
       { title: "Discover — BITEY" },
