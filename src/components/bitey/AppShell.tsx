@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { BarChart3, Compass, Home, ScanLine, UserRound, NotebookPen } from "lucide-react";
 import type { ReactNode } from "react";
+import { useLiveSync } from "@/lib/live";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Mascot";
 
@@ -14,6 +15,7 @@ const NAV = [
 
 export function AppShell({ children, hideNavOnMobile = false }: { children: ReactNode; hideNavOnMobile?: boolean }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useLiveSync();
   const isActive = (to: string) => pathname === to || pathname.startsWith(to + "/");
 
   return (

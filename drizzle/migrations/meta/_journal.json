@@ -8,6 +8,13 @@
       "when": 1794310399095,
       "tag": "0000_bitey_core_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794738716774,
+      "tag": "0001_enable_live_progress",
+      "breakpoints": true
     }
   ]
 }
