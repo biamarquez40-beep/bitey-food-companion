@@ -24,7 +24,7 @@ const TONES = {
   danger: "bg-destructive/10 text-destructive",
 } as const;
 
-type RowBase = { icon: LucideIcon; label: string; value?: string; tone?: keyof typeof TONES };
+type RowBase = { icon: LucideIcon; label: string; value?: string | undefined; tone?: keyof typeof TONES };
 
 function RowInner({ icon: Icon, label, value, tone = "muted", danger }: RowBase & { danger?: boolean }) {
   return (
