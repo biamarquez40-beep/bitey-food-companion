@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Account
+- Account deletion runs in a `requireSupabaseAuth` server function that deletes the user's own rows and photos first, then uses the admin client only for `auth.admin.deleteUser`; why: the admin client must never do work the user's own session can do.
