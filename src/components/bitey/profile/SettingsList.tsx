@@ -34,7 +34,7 @@ function RowInner({ icon: Icon, label, value, tone = "muted", danger }: RowBase 
       </span>
       <span className="min-w-0 flex-1">
         <span className={cn("block text-[15px] font-semibold", danger && "text-destructive")}>{label}</span>
-        {value && <span className="mt-0.5 block truncate text-sm text-muted-foreground">{value}</span>}
+        {value && <span className="mt-0.5 block line-clamp-2 break-words text-sm leading-snug text-muted-foreground">{value}</span>}
       </span>
     </>
   );
