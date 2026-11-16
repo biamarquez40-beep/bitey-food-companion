@@ -143,3 +143,36 @@ export function weekDaysLogged(series: DayStat[], today = new Date()) {
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
   return series.filter((s) => s.date >= monday && s.meals > 0).length;
 }
+
+/** Friendly, never-shaming observations from real averages. */
+export function insights(
+  avg: ReturnType<typeof loggedAverages>,
+  profile: Pick<Profile, "daily_calorie_target" | "protein_target_g" | "water_target_ml">,
+  periodLabel: string,
+) {
+  const out: string[] = [];
+  if (avg.daysLogged === 0) return out;
+  out.push(`You logged food on ${avg.daysLogged} ${avg.daysLogged === 1 ? "day" : "days"} ${periodLabel}. Every entry helps.`);
+  const t = profile.daily_calorie_target;
+  if (t && t > 0) {
+    const pct = Math.round((avg.kcal / t) * 100);
+    if (pct >= 90 && pct <= 110) out.push(`Your calories averaged ${avg.kcal.toLocaleString()} kcal, right around your goal. Lovely balance.`);
+    else if (pct < 90) out.push(`Your calories averaged ${avg.kcal.toLocaleString()} kcal, ${pct}% of your goal. Make sure you're eating enough to feel energised.`);
+    else out.push(`Your calories averaged ${avg.kcal.toLocaleString()} kcal, ${pct}% of your goal. Lighter sides like vegetables can help balance things.`);
+  }
+  const p = profile.protein_target_g;
+  if (p && p > 0) {
+    const pct = Math.round((avg.protein / p) * 100);
+    if (pct < 80) out.push(`Protein averaged ${avg.protein} g a day (${pct}% of your goal). Beans, eggs, fish or chicken are easy wins.`);
+    else out.push(`Protein averaged ${avg.protein} g a day. Great job keeping it up.`);
+  }
+  if (avg.waterMl > 0) {
+    const pct = Math.round((avg.waterMl / profile.water_target_ml) * 100);
+    out.push(
+      pct >= 100
+        ? `You drank ${(avg.waterMl / 1000).toFixed(1)} L on days you tracked water. Well hydrated!`
+        : `You drank ${(avg.waterMl / 1000).toFixed(1)} L on days you tracked water, ${pct}% of your goal.`,
+    );
+  }
+  return out;
+}
