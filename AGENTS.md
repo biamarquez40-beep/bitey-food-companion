@@ -31,3 +31,6 @@ use the editor.
 
 ## Account
 - Account deletion runs in a `requireSupabaseAuth` server function that deletes the user's own rows and photos first, then uses the admin client only for `auth.admin.deleteUser`; why: the admin client must never do work the user's own session can do.
+
+## Live updates
+- `useLiveSync` (mounted in AppShell) subscribes to the signed-in user's meal, water and profile changes and invalidates the matching query keys; why: every screen stays in sync with other devices without per-page subscriptions.

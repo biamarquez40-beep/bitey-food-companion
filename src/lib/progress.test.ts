@@ -51,3 +51,14 @@ describe("badges", () => {
     expect(list.find((b) => b.id === "streak-7")?.earned).toBe(false);
   });
 });
+
+import { insights } from "./progress";
+describe("insights", () => {
+  it("says nothing when no meals were logged", () => {
+    expect(insights({ daysLogged: 0, kcal: 0, protein: 0, fat: 0, carbs: 0, waterMl: 0 }, { daily_calorie_target: 2000, protein_target_g: 100, water_target_ml: 2000 }, "this week")).toEqual([]);
+  });
+  it("flags protein under 80% of the goal", () => {
+    const l = insights({ daysLogged: 3, kcal: 2000, protein: 60, fat: 60, carbs: 250, waterMl: 0 }, { daily_calorie_target: 2000, protein_target_g: 100, water_target_ml: 2000 }, "this week");
+    expect(l.some((x) => x.includes("60% of your goal"))).toBe(true);
+  });
+});
