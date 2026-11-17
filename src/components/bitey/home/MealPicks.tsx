@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import { PhotoCardRowSkeleton } from "@/components/bitey/Skeletons";
 import { ChevronRight, Flame, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { FOOD_IMAGES } from "@/components/bitey/food-images";
@@ -38,7 +39,7 @@ export function MealPicks({ profile }: { profile: Profile }) {
 
       <div className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0">
         {isLoading &&
-          Array.from({ length: 3 }, (_, i) => <div key={i} className="h-[268px] w-[212px] shrink-0 animate-pulse rounded-[1.75rem] bg-card/70" />)}
+          <PhotoCardRowSkeleton cardClassName="h-[268px] w-[212px]" />}
         {isError && <p className="py-6 text-sm text-muted-foreground">Meal ideas couldn't load right now.</p>}
         {!isLoading && !isError && picks.length === 0 && (
           <p className="py-6 text-sm text-muted-foreground">No picks match your allergies and diet yet. Try Discover to search foods.</p>

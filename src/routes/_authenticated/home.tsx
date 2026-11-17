@@ -8,6 +8,8 @@ import { MealPicks } from "@/components/bitey/home/MealPicks";
 import { TodayMeals } from "@/components/bitey/home/TodayMeals";
 import { TodaySummary } from "@/components/bitey/home/TodaySummary";
 import { WaterCard } from "@/components/bitey/home/WaterCard";
+import { PhotoCardRowSkeleton, SummarySkeleton, TodayMealsSkeleton, WaterSkeleton } from "@/components/bitey/Skeletons";
+import { Skeleton } from "@/components/ui/skeleton";
 import { greeting } from "@/lib/home";
 import { levelFromXp } from "@/lib/nutrition";
 import { useProfile, useTodayMeals, useTodayWater } from "@/lib/queries";
@@ -59,22 +61,22 @@ function HomePage() {
             {profile.data && meals.data ? (
               <TodaySummary profile={profile.data} meals={meals.data} />
             ) : (
-              <div className="h-[330px] animate-pulse rounded-[2rem] bg-card/70" />
+              <SummarySkeleton />
             )}
             {profile.data && water.data ? (
               <WaterCard logs={water.data} targetMl={profile.data.water_target_ml} />
             ) : (
-              <div className="h-[132px] animate-pulse rounded-[2rem] bg-card/70" />
+              <WaterSkeleton />
             )}
           </div>
 
           <div className="min-w-0 space-y-7">
             <BrowseTypes />
-            {profile.data ? <MealPicks profile={profile.data} /> : <div className="h-[300px] animate-pulse rounded-[2rem] bg-card/70" />}
+            {profile.data ? <MealPicks profile={profile.data} /> : <div className="space-y-3"><Skeleton className="h-5 w-40" /><div className="flex gap-3.5 overflow-hidden"><PhotoCardRowSkeleton cardClassName="h-[268px] w-[212px]" /></div></div>}
           </div>
 
           <div className="lg:col-span-2">
-            {meals.data ? <TodayMeals meals={meals.data} /> : <div className="h-40 animate-pulse rounded-[2rem] bg-card/70" />}
+            {meals.data ? <TodayMeals meals={meals.data} /> : <TodayMealsSkeleton />}
           </div>
         </div>
       )}
@@ -94,7 +96,9 @@ function HomeHeader({ name, xp, loaded }: { name: string | null | undefined; xp:
           <p className="truncate text-lg font-bold leading-tight">{first ? `${first}` : "Hello there"}</p>
         </div>
       </div>
-      {loaded && (
+      {!loaded ? (
+        <Skeleton className="h-11 w-28 rounded-full" />
+      ) : (
         <Link
           to="/progress"
           aria-label={`Level ${lvl.level}, ${xp} XP. See your progress`}
