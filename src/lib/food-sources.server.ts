@@ -76,7 +76,7 @@ export function browseFao(category: BrowseCategory, limit = 24): FoodRecord[] {
       );
       break;
     case "protein":
-      list = [...generic].filter((f) => !/raw|dried/i.test(f.name)).sort((a, b) => (b.n.protein ?? 0) - (a.n.protein ?? 0));
+      list = [...generic].filter((f) => !/raw|dried|flour|powder/i.test(f.name)).sort((a, b) => (b.n.protein ?? 0) - (a.n.protein ?? 0));
       break;
     case "low_carb":
       list = generic.filter((f) => (f.n.carbs ?? 99) < 6 && (f.n.protein ?? 0) > 3 && !/raw|dried|oil/i.test(f.name));
@@ -194,11 +194,15 @@ export class SourceError extends Error {
 
 export async function searchUsda(query: string, limit = 10, includeBranded = false): Promise<FoodRecord[]> {
   const { key } = usdaKey();
-  const params = new URLSearchParams({ api_key: key, query, pageSize: String(limit * 2) });
-  params.set("dataType", includeBranded ? "Foundation,SR Legacy,Survey (FNDDS),Branded" : "Foundation,SR Legacy,Survey (FNDDS)");
-  const res = await fetch(`${USDA_BASE}/foods/search?${params.toString()}`, { headers: { accept: "application/json" } });
+  // POST with a JSON body: the GET form rejects multi-word data types like "Survey (FNDDS)".
+  const dataType = ["Foundation", "SR Legacy", "Survey (FNDDS)", ...(includeBranded ? ["Branded"] : [])];
+  const res = await fetch(`${USDA_BASE}/foods/search?api_key=${encodeURIComponent(key)}`, {
+    method: "POST",
+    headers: { accept: "application/json", "content-type": "application/json" },
+    body: JSON.stringify({ query, pageSize: limit * 2, dataType }),
+  });
   if (res.status === 429) throw new SourceError("usda", "USDA hourly limit reached. Add a personal USDA API key to raise it.");
-  if (!res.ok) throw new SourceError("usda", `USDA search failed (${res.status}).`);
+  if (!res.ok) { console.error("usda search status", res.status); throw new SourceError("usda", "International foods aren't loading right now. Please try again shortly."); }
   const data = (await res.json()) as { foods?: UsdaSearchFood[] };
   return (data.foods ?? [])
     .map(usdaToRecord)

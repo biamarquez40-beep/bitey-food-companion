@@ -11,7 +11,7 @@ import { MEAL_TYPES, SOURCE_LABEL, suggestMealType, XP_PER_MEAL, type MealType }
 import { useAddMeal, type Profile } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
-type Pick = { idea: MealIdea; result: MealIdeaResult };
+export type Pick = { idea: MealIdea; result: MealIdeaResult };
 
 export function MealPicks({ profile }: { profile: Profile }) {
   const { data, isLoading, isError } = useQuery({
@@ -79,7 +79,7 @@ export function MealPicks({ profile }: { profile: Profile }) {
   );
 }
 
-function PickDetail({ pick, onDone }: { pick: Pick; onDone: () => void }) {
+export function PickDetail({ pick, onDone }: { pick: Pick; onDone: () => void }) {
   const { idea, result } = pick;
   const [mealType, setMealType] = useState<MealType>(suggestMealType());
   const add = useAddMeal();
