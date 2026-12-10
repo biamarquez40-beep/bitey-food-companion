@@ -1,3 +1,4 @@
+import { ProgressSkeleton } from "@/components/bitey/Skeletons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -101,11 +102,7 @@ function ProgressPage() {
             </button>
           </div>
         ) : loading ? (
-          <div className="space-y-5">
-            {[110, 420, 160, 220].map((h, i) => (
-              <div key={i} className="animate-pulse rounded-[2rem] bg-card/70" style={{ height: h }} />
-            ))}
-          </div>
+          <ProgressSkeleton />
         ) : (
           <ProgressBody
             profile={profile.data!}

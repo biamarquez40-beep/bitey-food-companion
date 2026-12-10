@@ -34,3 +34,6 @@ use the editor.
 
 ## Live updates
 - `useLiveSync` (mounted in AppShell) subscribes to the signed-in user's meal, water and profile changes and invalidates the matching query keys; why: every screen stays in sync with other devices without per-page subscriptions.
+
+## Loading
+- Use the shared shimmer Skeleton primitive and layout-specific Skeletons for initial reads and route pending states; keep existing content visible during background refreshes to prevent flicker.

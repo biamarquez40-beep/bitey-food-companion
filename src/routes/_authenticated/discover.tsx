@@ -1,3 +1,4 @@
+import { ListRowSkeleton, PhotoCardRowSkeleton } from "@/components/bitey/Skeletons";
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -174,11 +175,7 @@ function SearchResults({ query, onOpen }: { query: string; onOpen: (f: FoodRecor
       </div>
 
       {r.isLoading ? (
-        <ul className="space-y-2.5">
-          {Array.from({ length: 5 }, (_, i) => (
-            <li key={i} className="h-[74px] animate-pulse rounded-3xl bg-card/70" />
-          ))}
-        </ul>
+        <ListRowSkeleton count={5} />
       ) : r.isError ? (
         <ErrorNote text="Search isn't working right now. Please try again in a moment." onRetry={() => r.refetch()} />
       ) : total === 0 && !r.data?.usdaError ? (
@@ -235,7 +232,7 @@ function MealIdeas({ onOpen }: { onOpen: (p: Pick) => void }) {
       <p className="mt-0.5 text-sm text-muted-foreground">Balanced plates that fit your diet and allergies.</p>
       <div className="no-scrollbar -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0">
         {r.isLoading || !profile.data
-          ? Array.from({ length: 2 }, (_, i) => <div key={i} className="h-[300px] w-[78%] max-w-[320px] shrink-0 animate-pulse rounded-[2rem] bg-card/70" />)
+          ? <PhotoCardRowSkeleton count={2} cardClassName="h-[300px] w-[78%] max-w-[320px] rounded-[2rem]" />
           : picks.length === 0
             ? <p className="py-4 text-sm text-muted-foreground">No ideas match your allergies and diet yet. Search for foods above.</p>
             : picks.map((p) => (
@@ -292,11 +289,7 @@ function Browse({ category, onCategory, onOpen }: { category: CategoryId; onCate
       </div>
 
       {r.isLoading ? (
-        <ul className="mt-4 space-y-2.5">
-          {Array.from({ length: 6 }, (_, i) => (
-            <li key={i} className="h-[74px] animate-pulse rounded-3xl bg-card/70" />
-          ))}
-        </ul>
+        <div className="mt-4"><ListRowSkeleton count={6} /></div>
       ) : r.isError ? (
         <div className="mt-4">
           <ErrorNote text="These foods couldn't load. Please try again." onRetry={() => r.refetch()} />

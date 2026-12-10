@@ -1,3 +1,5 @@
+import { Loading } from "@/components/bitey/Skeletons";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2, Minus, Plus } from "lucide-react";
@@ -133,7 +135,7 @@ export function FoodDetail({ food, onDone }: { food: FoodRecord; onDone: () => v
             {!/^\d+ g$/.test(o.label) && <span className="opacity-70"> · {o.grams} g</span>}
           </button>
         ))}
-        {extra.isFetching && <Loader2 className="size-4 shrink-0 animate-spin self-center text-muted-foreground" />}
+        {extra.isFetching && !extra.data && <Loading label="Loading serving sizes" className="shrink-0"><Skeleton className="h-9 w-24 rounded-full" /></Loading>}
       </div>
 
       {EXTRA.some((e) => typeof n[e.k] === "number") && (

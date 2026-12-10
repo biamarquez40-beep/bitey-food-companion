@@ -111,6 +111,8 @@
   --glass: oklch(1 0 0 / 0.68);
   --glass-strong: oklch(1 0 0 / 0.84);
   --glass-border: oklch(1 0 0 / 0.75);
+  --skeleton-base: color-mix(in oklab, var(--foreground) 6%, var(--card));
+  --skeleton-highlight: color-mix(in oklab, var(--card) 75%, transparent);
 
   /* Nutrition indicators */
   --calories: var(--coral-deep);
@@ -364,13 +366,13 @@
 @utility shimmer {
   position: relative;
   overflow: hidden;
-  background: color-mix(in oklab, var(--charcoal) 6%, var(--card));
+  background: var(--skeleton-base);
   &::after {
     content: "";
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent 0%, oklch(1 0 0 / 0.75) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, var(--skeleton-highlight) 50%, transparent 100%);
     animation: shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 }

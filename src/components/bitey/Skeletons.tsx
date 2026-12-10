@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { Skeleton as S } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
@@ -197,6 +198,7 @@ export function ProfileSkeleton() {
 
 /** Full-screen placeholder while the signed-in area checks the session. */
 export function AppPageSkeleton() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
     <div className="mx-auto w-full max-w-5xl px-5 pb-32 pt-6">
       <Loading label="Loading BITEY" className="space-y-6">
@@ -209,18 +211,22 @@ export function AppPageSkeleton() {
         </div>
         <S className="h-9 w-3/4 max-w-md rounded-2xl" />
         <S className="h-14 rounded-full" />
-        <div className="grid gap-5 lg:grid-cols-2">
-          <SummarySkeletonShape />
-          <div className="space-y-5">
-            <S className="h-[132px] rounded-[2rem]" />
-            <S className="h-[180px] rounded-[2rem]" />
+        {pathname === "/profile" ? <ProfileSkeleton /> : pathname === "/progress" ? <ProgressSkeleton /> : pathname === "/discover" ? (
+          <div className="space-y-6">
+            <div className="flex gap-4 overflow-hidden"><PhotoCardRowSkeleton count={2} cardClassName="h-[300px] w-[78%] max-w-[320px]" /></div>
+            <ListRowSkeleton />
           </div>
-        </div>
+        ) : (
+          <div className="grid gap-5 lg:grid-cols-2">
+            <SummarySkeleton />
+            <div className="space-y-5">
+              <WaterSkeleton />
+              <TodayMealsSkeleton />
+            </div>
+          </div>
+        )}
       </Loading>
     </div>
   );
 }
 
-function SummarySkeletonShape() {
-  return <S className="h-[330px] rounded-[2rem]" />;
-}

@@ -1,3 +1,4 @@
+import { ProfileSkeleton } from "@/components/bitey/Skeletons";
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -79,11 +80,7 @@ function ProfilePage() {
           </button>
         </div>
       ) : (
-        <div className="space-y-6">
-          {[112, 220, 220].map((h, i) => (
-            <div key={i} className="animate-pulse rounded-[1.75rem] bg-card/70" style={{ height: h }} />
-          ))}
-        </div>
+        <ProfileSkeleton />
       )}
     </AppShell>
   );

@@ -60,7 +60,7 @@ export function AppShell({ children, hideNavOnMobile = false }: { children: Reac
       </aside>
 
       <main className={cn("mx-auto w-full max-w-[1120px] px-5 pt-[max(env(safe-area-inset-top),1.25rem)] sm:px-8 lg:pl-[280px] lg:pr-10 lg:pt-8", hideNavOnMobile ? "pb-10" : "pb-32 lg:pb-12")}>
-        {children}
+        <div className="animate-content-in">{children}</div>
       </main>
 
       {/* Mobile bottom nav */}

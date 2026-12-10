@@ -1,3 +1,4 @@
+import { AppPageSkeleton } from "@/components/bitey/Skeletons";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { profileQuery } from "@/lib/queries";
@@ -15,5 +16,8 @@ export const Route = createFileRoute("/_authenticated")({
     }
     return { user: data.user };
   },
+  pendingComponent: AppPageSkeleton,
+  pendingMs: 150,
+  pendingMinMs: 250,
   component: () => <Outlet />,
 });
