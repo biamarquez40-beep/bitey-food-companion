@@ -24,7 +24,7 @@ export type Database = {
           fiber_g: number | null
           id: string
           is_estimated: boolean
-          items: Json
+          items: NonNullable<Json>
           meal_type: string
           name: string
           notes: string | null
@@ -36,6 +36,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           calories?: number
           carbs_g?: number
@@ -45,7 +46,7 @@ export type Database = {
           fiber_g?: number | null
           id?: string
           is_estimated?: boolean
-          items?: Json
+          items?: NonNullable<Json>
           meal_type?: string
           name: string
           notes?: string | null
@@ -66,7 +67,7 @@ export type Database = {
           fiber_g?: number | null
           id?: string
           is_estimated?: boolean
-          items?: Json
+          items?: NonNullable<Json>
           meal_type?: string
           name?: string
           notes?: string | null
@@ -110,6 +111,7 @@ export type Database = {
           weight_kg: number | null
           xp: number
         }
+        ComputedFields: never
         Insert: {
           activity_level?: string | null
           age?: number | null
@@ -177,6 +179,7 @@ export type Database = {
           logged_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_ml: number
           id?: string
