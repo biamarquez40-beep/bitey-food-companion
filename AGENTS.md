@@ -37,3 +37,6 @@ use the editor.
 
 ## Loading
 - Use the shared shimmer Skeleton primitive and layout-specific Skeletons for initial reads and route pending states; keep existing content visible during background refreshes to prevent flicker.
+
+## Meal scanning
+- Keep photo capture and review in the authenticated Scan route, with pure client-safe helpers for portion scaling and matched nutrition; why: the recognition function identifies foods while nutrition must come from verified records.
