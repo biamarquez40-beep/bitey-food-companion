@@ -17,12 +17,12 @@ const chicken: FoodRecord = {
 };
 
 describe("meal scan nutrition", () => {
-  it("starts with the first verified match and the photo-estimated amount", () => {
+  it("requires explicit food and database-match confirmation before counting a photo estimate", () => {
     expect(initialScanEdits([
       { name: "Rice", cookingMethod: "boiled", estimatedGrams: 180, candidates: [rice] },
       { name: "Soup", cookingMethod: "unknown", estimatedGrams: 120, candidates: [] },
     ])).toEqual([
-      { candidateId: "fao:rice-01", grams: 180, included: true },
+      { candidateId: null, grams: 180, included: false },
       { candidateId: null, grams: 120, included: false },
     ]);
   });
@@ -45,7 +45,7 @@ describe("meal scan nutrition", () => {
     ]);
 
     expect(result.portions).toHaveLength(1);
-    expect(result.portions[0]?.nutrients).toEqual({ kcal: 195, protein: 4.1, fat: 0.4, carbs: 42 });
+    expect(result.portions[0]?.nutrients).toEqual({ kcal: 195, protein: 4.1, fat: 0.5, carbs: 42 });
     expect(result.portions[0]?.estimated).toBe(true);
     expect(result.totals.kcal).toBe(195);
   });
@@ -56,5 +56,16 @@ describe("meal scan nutrition", () => {
 
     expect(result.portions[0]?.source).toBe("usda");
     expect(result.totals.kcal).toBe(200);
+  });
+
+  it("keeps nutrition out of the total until both the food and database match are confirmed", () => {
+    const foods = [{ name: "Rice", cookingMethod: "boiled", estimatedGrams: 100, candidates: [rice] }];
+    const unreviewed = getScanNutrition(foods, [{ candidateId: null, grams: 100, included: false }]);
+    const includedWithoutMatch = getScanNutrition(foods, [{ candidateId: null, grams: 100, included: true }]);
+
+    expect(unreviewed.portions).toHaveLength(0);
+    expect(unreviewed.totals.kcal).toBe(0);
+    expect(includedWithoutMatch.portions).toHaveLength(0);
+    expect(includedWithoutMatch.totals.kcal).toBe(0);
   });
 });

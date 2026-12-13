@@ -25,11 +25,10 @@ export function clampScanGrams(grams: number) {
 
 export function initialScanEdits(items: ScannedFood[]): ScanEdit[] {
   return items.map((item) => {
-    const candidate = item.candidates[0];
     return {
-      candidateId: candidate ? scanCandidateId(candidate) : null,
+      candidateId: null,
       grams: clampScanGrams(item.estimatedGrams),
-      included: !!candidate,
+      included: false,
     };
   });
 }

@@ -240,7 +240,7 @@ function ScanPage() {
                 </section>
 
                 <section aria-labelledby="detected-heading">
-                  <div className="flex items-end justify-between gap-3"><div><h2 id="detected-heading" className="text-heading">Foods in your photo</h2><p className="mt-1 text-sm text-muted-foreground">Choose a close match and adjust its amount.</p></div><span className="shrink-0 text-xs font-medium text-muted-foreground">{items.length} {items.length === 1 ? "item" : "items"}</span></div>
+                  <div className="flex items-end justify-between gap-3"><div><h2 id="detected-heading" className="text-heading">Foods in your photo</h2><p className="mt-1 text-sm text-muted-foreground">Confirm each food match and portion before it counts.</p></div><span className="shrink-0 text-xs font-medium text-muted-foreground">{items.length} {items.length === 1 ? "item" : "items"}</span></div>
                   <div className="mt-3 space-y-3">
                     {items.map((item, index) => {
                       const edit = edits[index];
@@ -262,7 +262,7 @@ function ScanPage() {
 
                           {edit?.included && (
                             <div className="mt-4 border-t border-border/70 pt-4">
-                              {options.length > 1 ? (
+                              {options.length > 0 ? (
                                 <div className="relative">
                                   <Button type="button" variant="outline" aria-expanded={openCandidates === index} onClick={() => setOpenCandidates((open) => open === index ? null : index)} className="h-auto min-h-11 w-full justify-between rounded-xl px-3 py-2 text-left">
                                     <span className="min-w-0"><span className="block truncate text-sm font-semibold">{selected?.name ?? "Choose a food match"}</span><span className="block text-xs font-normal text-muted-foreground">{selected ? `${SOURCE_LABEL[selected.source]} · per 100 g` : "No match selected"}</span></span>
@@ -281,8 +281,6 @@ function ScanPage() {
                                     )}
                                   </AnimatePresence>
                                 </div>
-                              ) : selected ? (
-                                <div className="rounded-xl bg-card/80 px-3 py-2.5"><p className="truncate text-sm font-semibold">{selected.name}</p><p className="text-xs text-muted-foreground">{SOURCE_LABEL[selected.source]} · per 100 g</p></div>
                               ) : (
                                 <p className="rounded-xl bg-peach/50 px-3 py-2.5 text-sm text-muted-foreground">Choose a match to see nutrition from verified food records.</p>
                               )}
