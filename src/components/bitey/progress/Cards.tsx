@@ -3,23 +3,25 @@ import {
   Award,
   CalendarCheck,
   Check,
-  Compass,
   Droplets,
   Flame,
   Lock,
-  Medal,
-  Rocket,
   Sparkles,
-  Star,
-  Trophy,
   Utensils,
-  type LucideIcon,
 } from "lucide-react";
 import { Ring } from "@/components/bitey/NutritionRing";
 import { Mascot } from "@/components/bitey/Mascot";
 import type { Badge, DayStat, Mission } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 import { AnimatedNumber } from "./AnimatedNumber";
+import badgeFirstBite from "@/assets/badges/badge-first-bite.webp.asset.json";
+import badgeTenMeals from "@/assets/badges/badge-ten-meals.webp.asset.json";
+import badgeStreak3 from "@/assets/badges/badge-streak-3.webp.asset.json";
+import badgeStreak7 from "@/assets/badges/badge-streak-7.webp.asset.json";
+import badgeHydration from "@/assets/badges/badge-hydration.webp.asset.json";
+import badgeExplorer from "@/assets/badges/badge-explorer.webp.asset.json";
+import badgeLevel5 from "@/assets/badges/badge-level-5.webp.asset.json";
+import badgeFifty from "@/assets/badges/badge-fifty.webp.asset.json";
 
 export function StatTiles({ streak, daysLogged, days, avgKcal }: { streak: number; daysLogged: number; days: number; avgKcal: number }) {
   const tiles = [
@@ -201,15 +203,15 @@ export function Missions({ missions, weekLogged }: { missions: Mission[]; weekLo
   );
 }
 
-const BADGE_ICON: Record<string, LucideIcon> = {
-  "first-bite": Utensils,
-  "ten-meals": Star,
-  "streak-3": Flame,
-  "streak-7": Trophy,
-  hydration: Droplets,
-  explorer: Compass,
-  "level-5": Rocket,
-  fifty: Medal,
+const BADGE_ART: Record<string, string> = {
+  "first-bite": badgeFirstBite.url,
+  "ten-meals": badgeTenMeals.url,
+  "streak-3": badgeStreak3.url,
+  "streak-7": badgeStreak7.url,
+  hydration: badgeHydration.url,
+  explorer: badgeExplorer.url,
+  "level-5": badgeLevel5.url,
+  fifty: badgeFifty.url,
 };
 
 export function Badges({ list, fresh }: { list: Badge[]; fresh: Set<string> }) {
@@ -222,46 +224,62 @@ export function Badges({ list, fresh }: { list: Badge[]; fresh: Set<string> }) {
           {earned} of {list.length}
         </span>
       </div>
-      <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
         {list.map((b, i) => {
-          const Icon = BADGE_ICON[b.id] ?? Award;
+          const art = BADGE_ART[b.id];
           return (
             <motion.li
               key={b.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: fresh.has(b.id) ? [1, 1.12, 1] : 1 }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0, scale: fresh.has(b.id) ? [1, 1.05, 1] : 1 }}
               transition={{ delay: i * 0.04, duration: 0.45 }}
               className={cn(
-                "relative flex flex-col items-center rounded-3xl border px-3 py-4 text-center",
-                b.earned ? "border-glass-border bg-card/95 shadow-soft" : "border-dashed border-foreground/15 bg-card/40",
+                "relative flex min-h-[5.5rem] items-center gap-2 rounded-[1.5rem] border border-glass-border bg-card/90 py-3 pl-2 pr-8 shadow-soft sm:gap-3 sm:rounded-[1.75rem] sm:py-4 sm:pl-3 sm:pr-10",
+                fresh.has(b.id) && "animate-flash",
               )}
             >
-              <span
-                className={cn(
-                  "relative grid size-12 place-items-center rounded-full",
-                  b.earned ? "bg-peach text-coral-deep" : "bg-muted text-muted-foreground",
-                  fresh.has(b.id) && "animate-flash",
+              <span className="grid size-14 shrink-0 place-items-center sm:size-20">
+                {art ? (
+                  <img
+                    src={art}
+                    alt=""
+                    width={80}
+                    height={80}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-contain drop-shadow-[0_6px_8px_color-mix(in_oklab,var(--color-foreground)_14%,transparent)]"
+                  />
+                ) : (
+                  <Award className="size-8 text-coral-deep" />
                 )}
-              >
-                <Icon className="size-5" strokeWidth={2.2} />
-                {!b.earned && (
-                  <span className="absolute -bottom-0.5 -right-0.5 grid size-5 place-items-center rounded-full bg-card shadow-soft">
-                    <Lock className="size-3" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-bold leading-tight sm:text-[15px]">{b.label}</span>
+                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground sm:text-[13px]">{b.hint}</span>
+                {!b.earned && b.goal > 1 && b.current > 0 && (
+                  <span className="mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-foreground/[0.07]" aria-hidden>
+                    <motion.span
+                      className="block h-full rounded-full bg-coral"
+                      initial={{ width: 0 }}
+                      animate={{ width: `${(b.current / b.goal) * 100}%` }}
+                      transition={{ type: "spring", stiffness: 90, damping: 20 }}
+                    />
                   </span>
                 )}
               </span>
-              <span className={cn("mt-2.5 text-sm font-bold leading-tight", !b.earned && "text-muted-foreground")}>{b.label}</span>
-              <span className="mt-0.5 text-xs leading-snug text-muted-foreground">{b.hint}</span>
-              {!b.earned && b.goal > 1 && (
-                <span className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-foreground/[0.07]">
-                  <motion.span
-                    className="block h-full rounded-full bg-coral"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${(b.current / b.goal) * 100}%` }}
-                    transition={{ type: "spring", stiffness: 90, damping: 20 }}
-                  />
-                </span>
-              )}
+              <span className="absolute right-2.5 top-3 sm:right-3.5 sm:top-4">
+                {b.earned ? (
+                  <span className="grid size-5 place-items-center rounded-full bg-leaf-deep text-primary-foreground">
+                    <Check className="size-3" strokeWidth={3} />
+                    <span className="sr-only">Earned</span>
+                  </span>
+                ) : (
+                  <>
+                    <Lock className="size-4 text-muted-foreground" strokeWidth={2.2} aria-hidden />
+                    <span className="sr-only">Locked</span>
+                  </>
+                )}
+              </span>
             </motion.li>
           );
         })}
