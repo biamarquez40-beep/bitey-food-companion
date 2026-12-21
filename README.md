@@ -1,6 +1,6 @@
 # Bitey Food Companion
 
-LOVABLE MASTER BUILD PROMPT — BITEY
+claude MASTER BUILD PROMPT — BITEY
 
 
 
